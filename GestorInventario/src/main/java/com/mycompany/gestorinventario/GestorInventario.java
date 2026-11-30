@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -21,6 +21,12 @@ public class GestorInventario {
                     "El precio no puede ser negativo");
         }
 
+        if (porcentajeDescuento < 0
+                || porcentajeDescuento > 100) {
+            throw new IllegalArgumentException(
+                    "El descuento debe estar entre 0 y 100");
+        }
+
         double descuento =
                 precioBase * (porcentajeDescuento / 100);
 
@@ -41,18 +47,18 @@ public class GestorInventario {
             return false;
         }
 
-        return stockActual > cantidadSolicitada;
+        return stockActual >= cantidadSolicitada;
     }
 
     public String generarCodigoLote(
             String categoria,
             int numero) {
 
-        if (categoria == null || categoria.isBlank()) {
+        if (categoria == null || categoria.isBlank()
+                || numero <= 0) {
             return null;
         }
 
         return categoria.trim().toUpperCase() + "-" + numero;
     }
 }
-
